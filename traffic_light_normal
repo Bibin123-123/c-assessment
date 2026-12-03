@@ -1,0 +1,54 @@
+#define F_CPU 16000000UL
+
+#include <avr/io.h>
+#include <util/delay.h>
+
+#define RED     PB0
+#define YELLOW  PB1
+#define GREEN   PB2
+
+
+void red_light()
+{
+    PORTB |= (1 << RED);
+    PORTB &= ~(1 << YELLOW);
+    PORTB &= ~(1 << GREEN);
+
+    _delay_ms(5000);
+}
+
+
+void yellow_light()
+{
+    PORTB &= ~(1 << RED);
+    PORTB |= (1 << YELLOW);
+    PORTB &= ~(1 << GREEN);
+
+    _delay_ms(2000);
+}
+
+
+void green_light()
+{
+    PORTB &= ~(1 << RED);
+    PORTB &= ~(1 << YELLOW);
+    PORTB |= (1 << GREEN);
+
+    _delay_ms(5000);
+}
+
+
+int main(void)
+{
+    // Set PB0, PB1, PB2 as OUTPUT
+    DDRB |= (1 << RED) |
+            (1 << YELLOW) |
+            (1 << GREEN);
+
+    while (1)
+    {
+        red_light();
+        yellow_light();
+        green_light();
+    }
+}
